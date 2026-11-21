@@ -3,7 +3,7 @@
 export const profile = {
   name: "Onyedikachi Udeh",
   handle: "petec0x0",
-  email: "udehonyedikachi01@gmail.com",
+  email: "hello@petec0x0.me",
   links: {
     github: "https://github.com/petec0x0",
     linkedin: "https://www.linkedin.com/in/onyedikachi-udeh-671a46184/",
@@ -40,6 +40,24 @@ export const focus = [
     tags: ["Decompilation", "Instrumentation"],
   },
 ];
+
+export const lab = {
+  name: "Low-Level Lab",
+  url: "https://asmlab.petec0x0.me/",
+  tagline: "Learn ARM64 assembly and C by running real code in your browser.",
+  body: "A practice lab I'm building, and using myself, on the road from reading disassembly to mobile security research. An ARM64 simulator, C compiler and graders all run in the page, so there is nothing to install and no code leaves your device.",
+  features: [
+    "Graded ARM64 levels, from setting one register to reversing a crackme",
+    "C labs on pointers, heap ownership and untrusted input, with a heap checker",
+    "A roadmap from ARM64 and C to Android native code, fuzzing and the kernel",
+  ],
+  stats: [
+    ["80", "lessons"],
+    ["19", "ARM64 levels"],
+    ["17", "C labs"],
+  ],
+  credit: "Built around Perry Kivolowitz's open ARM64 book (CC BY-NC-SA 4.0).",
+};
 
 export const experience = [
   {

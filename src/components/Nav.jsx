@@ -3,6 +3,7 @@ import { profile } from "../content";
 
 const items = [
   ["About", "#about"],
+  ["Lab", "#lab"],
   ["Writing", "#writing"],
   ["Experience", "#experience"],
   ["Contact", "#contact"],

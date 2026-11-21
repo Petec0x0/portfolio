@@ -71,6 +71,12 @@ export default function Hero() {
             >
               Read my writing
             </a>
+            <a
+              href="#lab"
+              className="rounded-lg border border-line px-4 py-2.5 text-sm font-medium text-ink transition hover:border-soft"
+            >
+              Low-Level Lab
+            </a>
             <Socials className="ml-1" />
           </div>
         </div>
