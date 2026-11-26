@@ -5,8 +5,3 @@
 
 [build.environment]
   NODE_VERSION = "22"
-
-[[redirects]]
-  from = "/api/medium"
-  to = "/.netlify/functions/medium"
-  status = 200

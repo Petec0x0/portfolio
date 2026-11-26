@@ -1,6 +1,5 @@
 import { getPosts } from "./lib/medium.js";
 
-// Served at /api/medium (see netlify.toml).
 export default async () => {
   try {
     const posts = await getPosts();
@@ -18,3 +17,5 @@ export default async () => {
     return Response.json({ posts: [], error: String(err.message || err) }, { status: 502 });
   }
 };
+
+export const config = { path: "/api/medium" };
