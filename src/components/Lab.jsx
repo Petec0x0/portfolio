@@ -1,6 +1,42 @@
+import { useEffect, useRef, useState } from "react";
 import { lab } from "../content";
 import { ArrowUpRight } from "./Icons";
 import Section from "./Section";
+
+// Counts a stat up from 0 the first time it scrolls into view.
+function CountUp({ to }) {
+  const ref = useRef(null);
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setN(to);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const dur = 900;
+        const tick = (t) => {
+          const p = Math.min(1, (t - start) / dur);
+          setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+
+  return (
+    <dd ref={ref} className="font-mono text-2xl text-ink tabular-nums">
+      {n}
+    </dd>
+  );
+}
 
 export default function Lab() {
   return (
@@ -36,7 +72,7 @@ export default function Lab() {
             {lab.stats.map(([n, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
-                <dd className="font-mono text-2xl text-ink">{n}</dd>
+                <CountUp to={Number(n)} />
                 <dd className="font-mono text-[11px] uppercase tracking-wider text-muted">{label}</dd>
               </div>
             ))}

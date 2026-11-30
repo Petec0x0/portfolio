@@ -1,19 +1,8 @@
+import { useEffect, useRef } from "react";
 import avatar from "../assets/avatar.jpg";
 import { profile } from "../content";
+import Shell from "./Shell";
 import { GitHub, LinkedIn, Medium, X } from "./Icons";
-
-const tree = [
-  ["research/", "dir"],
-  ["├── android/", "dir"],
-  ["│   ├── webviews · intents · providers", ""],
-  ["│   └── storage · networking · services", ""],
-  ["├── native/", "dir"],
-  ["│   ├── fuzzing", "now"],
-  ["│   └── memory-corruption", ""],
-  ["├── web+api/", "dir"],
-  ["│   └── xxe · nosqli · authz · races", ""],
-  ["└── reversing/", "dir"],
-];
 
 export function Socials({ className = "" }) {
   const links = [
@@ -43,9 +32,26 @@ export function Socials({ className = "" }) {
 }
 
 export default function Hero() {
+  const root = useRef(null);
+
+  // A soft amber glow follows the pointer across the hero grid.
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = root.current;
+    if (!el) return;
+    const move = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--gx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--gy", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
+    <section id="top" ref={root} className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
+      <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <img
@@ -53,18 +59,20 @@ export default function Hero() {
             alt="Onyedikachi Udeh"
             width="88"
             height="88"
-            className="mb-8 h-22 w-22 rounded-full border border-line object-cover"
+            className="rise mb-8 h-22 w-22 rounded-full border border-line object-cover"
           />
-          <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-6xl">{profile.name}</h1>
-          <p className="mt-4 max-w-lg text-lg text-soft sm:text-xl">
+          <h1 className="rise text-4xl font-semibold tracking-tight text-ink sm:text-6xl" style={{ animationDelay: "0.08s" }}>
+            {profile.name}
+          </h1>
+          <p className="rise mt-4 max-w-lg text-lg text-soft sm:text-xl" style={{ animationDelay: "0.16s" }}>
             Security researcher and software engineer.
           </p>
-          <p className="mt-4 max-w-lg leading-relaxed text-muted">
+          <p className="rise mt-4 max-w-lg leading-relaxed text-muted" style={{ animationDelay: "0.24s" }}>
             Independent bug bounty hunter focused on Android app security, now going deeper into native code, fuzzing and
             exploitation.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.32s" }}>
             <a
               href="#writing"
               className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-bg transition hover:brightness-110"
@@ -81,27 +89,9 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className="rounded-xl border border-line bg-surface/80 shadow-2xl shadow-black/40 backdrop-blur">
-          <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-line" />
-            <span className="h-2.5 w-2.5 rounded-full bg-line" />
-            <span className="h-2.5 w-2.5 rounded-full bg-line" />
-            <span className="ml-3 font-mono text-xs text-muted">tree ~/research</span>
-          </div>
-          <pre className="overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-6 text-soft sm:text-[13px]">
-            {tree.map(([line, kind]) => (
-              <div key={line} className={kind === "dir" ? "text-ink" : ""}>
-                {line}
-                {kind === "now" && (
-                  <span className="ml-3 rounded bg-accent-dim px-1.5 py-0.5 text-[11px] text-accent">← current</span>
-                )}
-              </div>
-            ))}
-            <div className="mt-3 text-muted">
-              <span className="text-accent">$</span> <span className="cursor" />
-            </div>
-          </pre>
-        </figure>
+        <div className="rise" style={{ animationDelay: "0.2s" }}>
+          <Shell />
+        </div>
       </div>
     </section>
   );

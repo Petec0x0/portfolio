@@ -12,9 +12,19 @@ const items = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      // The last section whose top has passed under the header is the active one.
+      let current = "";
+      for (const [, href] of items) {
+        const el = document.getElementById(href.slice(1));
+        if (el && el.getBoundingClientRect().top <= 130) current = href;
+      }
+      setActive(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -33,10 +43,18 @@ export default function Nav() {
         </a>
 
         <nav className="hidden md:block" aria-label="Primary">
-          <ul className="flex gap-7 text-sm text-soft">
+          <ul className="flex gap-7 text-sm">
             {items.map(([label, href]) => (
               <li key={href}>
-                <a href={href} className="transition-colors hover:text-ink">
+                <a
+                  href={href}
+                  aria-current={active === href ? "true" : undefined}
+                  className={`relative inline-block py-1 transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:bg-accent after:transition-transform after:duration-300 ${
+                    active === href
+                      ? "text-ink after:scale-x-100"
+                      : "text-soft after:scale-x-0 hover:text-ink hover:after:scale-x-100"
+                  }`}
+                >
                   {label}
                 </a>
               </li>
